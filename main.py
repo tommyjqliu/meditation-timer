@@ -4,6 +4,7 @@ from audio import BowlSound
 
 PRESETS = [5, 10, 20]
 DEFAULT_MINUTES = 10
+FONT = "Microsoft YaHei"
 
 
 class MeditationApp:
@@ -16,7 +17,7 @@ class MeditationApp:
         self._build_ui()
 
     def _build_ui(self):
-        tk.Label(self.root, text="冥想计时器", font=("Arial", 14, "bold")).pack(pady=(12, 4))
+        tk.Label(self.root, text="冥想计时器", font=(FONT, 14, "bold")).pack(pady=(12, 4))
 
         preset_frame = tk.Frame(self.root)
         preset_frame.pack()
@@ -35,10 +36,11 @@ class MeditationApp:
         tk.Button(custom_frame, text="设置", command=self._set_custom).pack(side=tk.LEFT, padx=5)
 
         self.display_var = tk.StringVar(value=self.timer.display)
-        tk.Label(
+        self.display_label = tk.Label(
             self.root, textvariable=self.display_var,
-            font=("Arial", 52, "bold")
-        ).pack(pady=8)
+            font=(FONT, 52, "bold")
+        )
+        self.display_label.pack(pady=8)
 
         btn_frame = tk.Frame(self.root)
         btn_frame.pack(pady=(0, 12))
@@ -76,6 +78,7 @@ class MeditationApp:
     def _reset(self):
         self.timer.reset()
         self.display_var.set(self.timer.display)
+        self.display_label.config(font=(FONT, 52, "bold"))
         self.start_btn.config(text="开始")
 
     def _tick(self):
@@ -86,6 +89,7 @@ class MeditationApp:
         if self.timer.is_done:
             self.sound.play()
             self.display_var.set("冥想结束")
+            self.display_label.config(font=(FONT, 36, "bold"))
             self.start_btn.config(text="开始")
         else:
             self.root.after(1000, self._tick)
